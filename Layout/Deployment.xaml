@@ -1,0 +1,34 @@
+<Grid xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+      xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+      xmlns:jar="clr-namespace:StinkJars.Deployment;assembly=MsjDisplay"
+      HorizontalAlignment="Stretch" VerticalAlignment="Stretch" IsHitTestVisible="False">
+  <Grid.Resources>
+    <Style TargetType="{x:Type jar:DeploymentPanel}">
+      <Setter Property="SequenceName" Value="{Binding [_SMSTSPackageName]}"/>
+      <Setter Property="ActionName" Value="{Binding [_SMSTSCurrentActionName]}"/>
+      <Setter Property="EngineIndex" Value="{Binding [_SMSTSNextInstructionPointer]}"/>
+      <Setter Property="AlternateIndex" Value="{Binding [SMSTSNextInstructionPointer]}"/>
+      <Setter Property="EngineSize" Value="{Binding [_SMSTSInstructionTableSize]}"/>
+      <Setter Property="HostIndex" Value="{Binding [TSBCurrentAction]}"/>
+      <Setter Property="HostSize" Value="{Binding [TSBFinalAction]}"/>
+      <Setter Property="Status" Value="{Binding [TSBStatus]}"/>
+      <Setter Property="InPE" Value="{Binding [_SMSTSInWinPE]}"/>
+      <Setter Property="HostElapsed" Value="{Binding [TSBElapsedTime]}"/>
+      <Setter Property="StartUtc" Value="{Binding [MSJStartUtc]}"/>
+      <Setter Property="TargetName" Value="{Binding [OSDComputerName]}"/>
+      <Setter Property="MachineName" Value="{Binding [_SMSTSMachineName]}"/>
+      <Setter Property="Model" Value="{Binding [MSJModel]}"/>
+      <Setter Property="StockModel" Value="{Binding [_SMSTSModel]}"/>
+      <Setter Property="Cpu" Value="{Binding [MSJProcessor]}"/>
+      <Setter Property="Ram" Value="{Binding [MSJMemory]}"/>
+      <Setter Property="Disk" Value="{Binding [MSJStorage]}"/>
+      <Setter Property="Serial" Value="{Binding [MSJSerial]}"/>
+      <Setter Property="StockSerial" Value="{Binding [_SMSTSSerialNumber]}"/>
+      <Setter Property="FailedAction" Value="{Binding [MSJFailedAction]}"/>
+      <Setter Property="FailedCode" Value="{Binding [MSJFailedCode]}"/>
+    </Style>
+  </Grid.Resources>
+  <Grid Name="General"><jar:DeploymentPanel/></Grid>
+  <Grid Name="Success" Visibility="Collapsed"><jar:DeploymentPanel Status="Success"/></Grid>
+  <Grid Name="Error" Visibility="Collapsed"><jar:DeploymentPanel Status="Error"/></Grid>
+</Grid>
